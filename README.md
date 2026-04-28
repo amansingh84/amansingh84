@@ -1,55 +1,47 @@
-# Multi-Outlet Clothing Business Management (Phase 1 MVP)
+# Multi-Outlet Clothing Management - Phase 1 MVP Demo
 
-Laravel-based internal management system for one business owner operating a **main outlet in Jabalpur** and **8 outlets across Madhya Pradesh**.
+This is a **client-demo-ready Phase 1 internal management system** for a single clothing business with one owner and multiple outlets.
 
-## Phase 1 Scope (Included)
-- Authentication-ready role architecture (`super_admin`, `outlet_manager`, `staff`).
-- Outlet management.
-- User-role-outlet mapping foundations.
-- Category, brand, product and size/color variant management.
-- Outlet-wise inventory tracking.
-- Basic stock transfer workflow (`requested -> approved -> received`).
-- Basic sales entry with optional customer details.
-- Basic reports: daily/monthly sales, outlet stock, low-stock.
-- Seeded demo data for outlets, users, products and inventory.
+## What is included (Phase 1)
+- Login/logout authentication with inactive-user blocking.
+- Role-based access (`super_admin`, `outlet_manager`, `staff`).
+- User management (super admin only): create users, assign role/outlet, activate/deactivate.
+- Outlet-scoped inventory views.
+- Sales entry with outlet scoping + stock locking behavior.
+- Printable invoice page.
+- Stock transfer workflow with items: `requested -> approved -> received/cancelled`.
+- Basic reports with date filters and outlet filtering (for super admin):
+  - Daily sales
+  - Monthly sales
+  - Outlet stock
+  - Low stock
+  - Product-wise sales
+- Dashboard KPIs for super admin and outlet users.
 
-## Explicitly Excluded (Phase 2+)
-- Public e-commerce storefront.
-- Payment gateway integrations.
-- GST/accounting/advanced invoicing.
-- Delivery tracking and courier integrations.
-- Advanced procurement and supplier management.
-
-## Tech Stack
-- Laravel (PHP 8.2+)
-- Blade + HTML/CSS/JS
-- MySQL
+## Excluded in Phase 1
+- Public e-commerce storefront
+- Payment gateway integrations
+- Delivery tracking
+- WhatsApp/SMS integration
+- Advanced GST/accounting ERP features
+- Mobile app
 
 ## Setup
-1. Install dependencies:
-   ```bash
-   composer install
-   ```
-2. Configure env:
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
-3. Update database credentials in `.env`.
-4. Run database migrations and seeders:
-   ```bash
-   php artisan migrate --seed
-   ```
-5. Serve locally:
-   ```bash
-   php artisan serve
-   ```
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
 
-## Demo Users (password: `password`)
+Open: `http://127.0.0.1:8000`
+
+## Demo credentials (all password: `password`)
 - Super Admin: `owner@example.com`
-- Outlet Manager: `manager.indore@example.com`
-- Staff/Cashier: `staff.indore@example.com`
+- Outlet Managers: `manager2@example.com` ... `manager9@example.com`
+- Staff: `staffA2@example.com` ... `staffB9@example.com`
 
 ## Notes
-- This repository snapshot contains the Phase 1 MVP structure, migrations, seeders, routes, controllers, and Blade views.
-- Keep workflows intentionally simple for launch safety and faster user adoption.
+- Seeder creates 9 outlets (Jabalpur main + 8 MP outlets), 20 products, 100 variants, outlet inventory, low-stock rows, and sample sales.
+- Designed intentionally simple and stable for MVP demos.

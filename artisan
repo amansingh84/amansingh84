@@ -1,0 +1,62 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+$cmd = $argv[1] ?? null;
+
+if (! file_exists(__DIR__.'/.env')) {
+    copy(__DIR__.'/.env.example', __DIR__.'/.env');
+}
+
+require __DIR__.'/bootstrap/init.php';
+
+function run_migrations(PDO $db): void {
+    $sql = file_get_contents(__DIR__.'/database/schema.sql');
+    $db->exec($sql);
+    echo "Migrations completed.\n";
+}
+
+function run_seeders(PDO $db): void {
+    require __DIR__.'/database/seed.php';
+    echo "Seeders completed.\n";
+}
+
+switch ($cmd) {
+    case 'key:generate':
+        $key = 'base64:'.base64_encode(random_bytes(32));
+        $envPath = __DIR__.'/.env';
+        $lines = file($envPath, FILE_IGNORE_NEW_LINES);
+        $found = false;
+        foreach ($lines as &$line) {
+            if (str_starts_with($line, 'APP_KEY=')) {
+                $line = 'APP_KEY='.$key;
+                $found = true;
+            }
+        }
+        if (! $found) {
+            $lines[] = 'APP_KEY='.$key;
+        }
+        file_put_contents($envPath, implode(PHP_EOL, $lines).PHP_EOL);
+        echo "Application key set successfully.\n";
+        break;
+
+    case 'migrate':
+        run_migrations(db());
+        if (in_array('--seed', $argv, true)) {
+            run_seeders(db());
+        }
+        break;
+
+    case 'serve':
+        $host = '127.0.0.1:8000';
+        echo "Development server started at http://$host\n";
+        passthru('php -S '.$host.' -t public public/index.php');
+        break;
+
+    default:
+        echo "Available commands:\n";
+        echo "  php artisan key:generate\n";
+        echo "  php artisan migrate --seed\n";
+        echo "  php artisan serve\n";
+}

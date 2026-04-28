@@ -1,20 +1,9 @@
 {
-  "name": "amansingh84/multi-outlet-clothing-mvp",
-  "description": "Phase 1 MVP for multi-outlet clothing business management.",
+  "name": "amansingh84/multi-outlet-clothing-mvp-demo",
+  "description": "Runnable Phase 1 MVP demo for multi-outlet clothing business management.",
   "type": "project",
   "require": {
-    "php": "^8.2",
-    "laravel/framework": "^11.0"
-  },
-  "require-dev": {
-    "fakerphp/faker": "^1.23"
-  },
-  "autoload": {
-    "psr-4": {
-      "App\\": "app/",
-      "Database\\Factories\\": "database/factories/",
-      "Database\\Seeders\\": "database/seeders/"
-    }
+    "php": "^8.2"
   },
   "scripts": {
     "post-root-package-install": [
