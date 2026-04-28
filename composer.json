@@ -1,0 +1,13 @@
+{
+  "name": "amansingh84/multi-outlet-clothing-mvp-demo",
+  "description": "Runnable Phase 1 MVP demo for multi-outlet clothing business management.",
+  "type": "project",
+  "require": {
+    "php": "^8.2"
+  },
+  "scripts": {
+    "post-root-package-install": [
+      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+    ]
+  }
+}

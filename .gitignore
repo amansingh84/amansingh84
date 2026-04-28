@@ -1,0 +1,4 @@
+.env
+/vendor
+/database/database.sqlite
+/storage/*.log
